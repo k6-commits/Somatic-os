@@ -16,7 +16,8 @@ function files(dir) {
 test('the service worker caches every app file', () => {
   const sw = readFileSync(join(root, 'sw.js'), 'utf8');
   const listed = new Set([...sw.matchAll(/'\.\/([^']*)'/g)].map((m) => m[1]).filter(Boolean));
-  const actual = files(root).filter((f) => !skip.has(f));
+  // からだのあかり (app/akari) is an app of its own, with its own service worker.
+  const actual = files(root).filter((f) => !skip.has(f) && !f.startsWith('akari/'));
   assert.deepEqual(actual.filter((f) => !listed.has(f)), [], 'files missing from the cache list');
   assert.deepEqual([...listed].filter((f) => !actual.includes(f)), [], 'listed files that do not exist');
 });

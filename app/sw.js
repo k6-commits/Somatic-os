@@ -1,8 +1,9 @@
 // Offline support. All app files are cached on install; records never pass through here
 // (they live in localStorage). Requests go to the network first, so a new version arrives
 // on the next launch; the cache is only the offline fallback. VERSION names the cache.
+// The folder akari/ is another app with its own service worker, so this one leaves it alone.
 
-const VERSION = 'somatic-os-0.2.0';
+const VERSION = 'somatic-os-0.2.1';
 const ASSETS = [
   './',
   './index.html',
@@ -47,7 +48,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('somatic-os-') && k !== VERSION).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
@@ -56,7 +57,7 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin || url.href.startsWith(`${self.registration.scope}akari`)) return;
 
   // The app's pages share one cached shell. Anything else, including a navigation to a file
   // such as a reminder (.ics), is cached under its own URL, so it can never replace the shell.
