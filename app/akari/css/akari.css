@@ -256,7 +256,7 @@ img { display: block; }
 .small a, .body a { color: inherit; display: inline-block; padding: 10px 2px; }
 
 /* ---- start ---- */
-.start { --foot: calc(var(--safe-b) + 150px); --head: calc(var(--safe-t) + 150px); }
+.start { --foot: calc(var(--safe-b) + 150px); --head: calc(var(--safe-t) + 46px + min(36px, 9.4vw) * 2.7 + min(17px, 4.6vw) * 1.7); }
 .start > .ask-row { padding-top: calc(var(--safe-t) + 26px); }
 .start .title { margin: 0; font-size: min(36px, 9.4vw); }
 .start .body { margin: 6px 0 0; font-size: min(17px, 4.6vw); }

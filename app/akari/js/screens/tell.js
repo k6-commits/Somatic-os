@@ -48,7 +48,7 @@ export function Tell({ app }) {
   }, []);
 
   const lists = {
-    since: SINCE,
+    since: [...SINCE.slice(-1), ...SINCE.slice(0, -1)], // today first; the list itself is in the order of the QR format
     // The parts from the record come first.
     group: [...known, ...GROUPS.filter((g) => !known.some((k) => k.id === g.id))].map((g) => ({ id: g.id, name: g.name })),
     feel: FEELS.map((f) => ({ id: f.id, name: f.te })),

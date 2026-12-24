@@ -8,9 +8,9 @@
 // Written by scripts/akari-offline.mjs. Run it after changing any file of this app.
 
 // <files>
-const APP = 'karada-no-akari-app-1257685a17';
+const APP = 'karada-no-akari-app-bbc29be4c9';
 const APP_FILES = {
-  './css/akari.css': 'abfcc16e97',
+  './css/akari.css': '9387d8b723',
   './css/sensei.css': 'b7f8372b01',
   './fonts/gothic-500.woff2': '22d2f8dd0b',
   './fonts/gothic-700.woff2': 'e1e3826419',
@@ -27,9 +27,9 @@ const APP_FILES = {
   './js/figure.js': '9305236be5',
   './js/home.js': 'cb34107dfd',
   './js/main.js': '11e43f1144',
-  './js/parts.js': 'dd2a1257f2',
+  './js/parts.js': '572b563fcc',
   './js/qr.js': 'c61efc47e9',
-  './js/record.js': 'e824d0a5e7',
+  './js/record.js': 'a96e945cf0',
   './js/sample.js': '03bb748bb8',
   './js/screens/after.js': '7ebf68b3a3',
   './js/screens/bed.js': 'fb8cf75a4c',
@@ -38,9 +38,9 @@ const APP_FILES = {
   './js/screens/more.js': '220ec18155',
   './js/screens/sleep.js': 'd96e668084',
   './js/screens/start.js': 'db0c704493',
-  './js/screens/tell.js': 'c99fe37ff5',
+  './js/screens/tell.js': 'ecd4d066fc',
   './js/screens/touch.js': 'c8fd6eaa16',
-  './js/sensei.js': 'e9a064cf0c',
+  './js/sensei.js': '1a600f0bac',
   './js/sheet.js': 'bf5c8b2f65',
   './js/store.js': 'e8da24ed86',
   './js/ui.js': '2f12fcf203',

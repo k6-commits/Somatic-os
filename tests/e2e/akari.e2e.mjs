@@ -627,7 +627,8 @@ flow('without a signal', async (browser) => {
   check('and the older app still opens as itself', (await page.title()).includes('Somatic') && !(await page.locator('.lantern').count()), await page.title());
 });
 
-const SIZES = [[320, 568], [360, 640], [390, 844], [430, 932], [768, 1024], [844, 390], [667, 375], [1280, 800]];
+// Whole screens, and what a browser's own bars leave of them (390x664, 375x547).
+const SIZES = [[320, 568], [360, 640], [375, 547], [390, 664], [390, 844], [430, 932], [768, 1024], [844, 390], [667, 375], [1280, 800]];
 for (const [width, height] of SIZES) {
   flow(`layout ${width}x${height}`, async (browser) => {
     const page = await open(browser, { data: store.addVisit(sampleData(TODAY), addDays(TODAY, -2)), size: { width, height } });
@@ -650,6 +651,15 @@ for (const [width, height] of SIZES) {
           if (el.matches('button') && el.scrollWidth > el.clientWidth + 2) out.push(`${name} is too narrow for its words`);
           if ((r.left < -1 || r.right > innerWidth + 1) && !el.closest('.chips, .scroll')) out.push(`${name} leaves the screen`);
         }
+        // Words may not run into the lantern's head on the first screen.
+        const under = document.querySelector('.start .under, .start .body, .start p');
+        const lantern = document.querySelector('.start .pic');
+        if (under && lantern && innerWidth < innerHeight) {
+          const l = lantern.getBoundingClientRect();
+          const headTop = l.top + (186 / 844) * l.height;
+          const words = [...document.querySelectorAll('.start h1, .start p')].filter((el) => el.getBoundingClientRect().top < headTop);
+          if (words.some((el) => el.getBoundingClientRect().bottom > headTop + 4)) out.push('the first words run into the lantern');
+        }
         const low = document.querySelector('.stage > .low');
         const ask = document.querySelector('.stage h1');
         if (low && ask && innerWidth < innerHeight && ask.getBoundingClientRect().bottom > low.getBoundingClientRect().top) out.push('the question runs into the buttons');
@@ -669,6 +679,13 @@ for (const [width, height] of SIZES) {
       found.push(...bad.map((b) => `${name}: ${b}`));
       if (SHOTS && process.env.ALL_SHOTS) await shot(page, `${width}x${height}-${name}`);
     };
+    await page.evaluate((k) => { sessionStorage.setItem('kept', localStorage.getItem(k)); localStorage.removeItem(k); }, KEY);
+    await page.reload();
+    await page.waitForSelector('#app h1');
+    await look('start');
+    await page.evaluate((k) => localStorage.setItem(k, sessionStorage.getItem('kept')), KEY);
+    await page.reload();
+    await page.waitForSelector('#app h1');
     await look('home');
     await page.getByRole('button', { name: '右の肩', exact: true }).evaluate((b) => b.click());
     await look('asking');

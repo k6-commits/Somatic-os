@@ -204,9 +204,9 @@ function Record({ record, onClose }) {
     <div class="twofold">
       <div class="figures"><${Figure} record=${record} groups=${s.groups} back=${false} /><${Figure} record=${record} groups=${s.groups} back=${true} /></div>
       <div class="days">
-        <h2>${f ? f.line : 'どこも、つらくない日がつづいています。'}</h2>
+        <h2>${f ? f.line : 'つらかったところの記録は、ありません。'}</h2>
         <div class="scroll">
-          <table>
+          <table style=${s.n < 8 ? { minWidth: 0, maxWidth: `${120 + s.n * 64}px` } : {}}>
             <thead><tr><td></td>${s.cols.map((c, i) => html`<th key=${c.key} scope="col">${i > 0 && c.day === 1 ? `${parseKey(c.key).getMonth() + 1}/1` : c.day}<small>${c.weekday}</small></th>`)}<td></td></tr></thead>
             <tbody>
               <tr class="sleep"><th scope="row">睡眠</th>

@@ -66,6 +66,7 @@ export const SINCE = [
   { id: 'm6', name: '半年前' },
   { id: 'y1', name: '1年前' },
   { id: 'long', name: 'ずっと前' },
+  { id: 't', name: 'きょう' },
 ];
 export const SO = [
   { id: 'sleep', name: 'ねむれません' },

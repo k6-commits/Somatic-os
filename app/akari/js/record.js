@@ -38,11 +38,11 @@ export function recordOf(data, today) {
   const end = isDayUsed(data.days[today]) ? today : addDays(today, -1);
   const used = Object.keys(data.days).filter((k) => k <= end && diffDays(k, end) < DAYS && isDayUsed(data.days[k])).sort();
   const start = used.length ? used[0] : end;
-  return between(data, start, used.length ? diffDays(start, end) + 1 : 0);
+  return between(data, start, used.length ? diffDays(start, end) + 1 : 0, today);
 }
 
-/** The record of `n` days from `start`. */
-export function between(data, start, n) {
+/** The record of `n` days from `start`, as told on the day `today`. */
+export function between(data, start, n, today = addDays(start, Math.max(0, n - 1))) {
   const days = [];
   const marks = {};
   let nights = 0;
@@ -60,21 +60,21 @@ export function between(data, start, n) {
   }
   const { asks, tests, result, ...words } = data.tell;
   const record = { start, days, nights, feels, tell: null, asks: [...asks], tests: [...tests], result };
-  record.tell = suggest(record, words);
+  record.tell = suggest(record, words, today);
   return record;
 }
 
 /** Since when, in the words people use. The record itself never reaches further back than two weeks. */
-const sinceWords = (daysAgo) => (daysAgo >= 12 ? 'w2' : daysAgo >= 6 ? 'w1' : daysAgo >= 2 ? 'd3' : 'y');
+const sinceWords = (daysAgo) => (daysAgo >= 12 ? 'w2' : daysAgo >= 6 ? 'w1' : daysAgo >= 2 ? 'd3' : daysAgo === 1 ? 'y' : 't');
 
 /** The sentence to say: the person's own choice, and only what the record shows where nothing was chosen. */
-export function suggest(record, words) {
+export function suggest(record, words, today) {
   const { groups, sleep } = summary(record);
   const group = words.group || (groups.length ? groups[0].id : null);
   if (!group) return null;
   const lit = groups.find((g) => g.id === group);
   return {
-    since: words.since || sinceWords(lit ? record.days.length - 1 - lit.on.indexOf(true) : 2),
+    since: words.since || sinceWords(lit ? diffDays(addDays(record.start, lit.on.indexOf(true)), today) : 2),
     group,
     feel: words.feel || record.feels[group] || 'nazo',
     so: words.so || (sleep.n >= MIN_EACH && sleep.avg < SHORT_NIGHT ? 'sleep' : 'hard'),

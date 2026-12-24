@@ -118,6 +118,8 @@ test('the sample gives the fourteen days of the design', () => {
 test('the sentence never says more than the record shows', () => {
   const lit = (ago, feel = null) => addMark(emptyData(), addDays(TODAY, -ago), 'chest', at(addDays(TODAY, -ago), '10:00'), feel);
   const said = (d) => sentence(recordOf(setCalm(d, TODAY, at(TODAY, '11:00')), TODAY).tell);
+  assert.equal(said(lit(0)), 'きょうから、胸が変な感じで、つらいです。');
+  assert.equal(sentence(recordOf(lit(1), TODAY).tell), 'きのうから、胸が変な感じで、つらいです。', 'also while today is still empty');
   assert.equal(said(lit(1)), 'きのうから、胸が変な感じで、つらいです。', 'no word was chosen, so none is claimed');
   assert.equal(said(lit(3, 'kuru')), '3日前から、胸が苦しくて、つらいです。');
   assert.equal(said(lit(7, 'kuru')), '1週間前から、胸が苦しくて、つらいです。');
